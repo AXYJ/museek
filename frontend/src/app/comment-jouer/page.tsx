@@ -275,7 +275,7 @@ export default function HowToPlayPage() {
               Fautes d&apos;accents, majuscules ou titres en japonais écrits en
               caractères latins : la saisie est tolérante et une autocomplétion
               vous aide. Tous les détails sont dans la{" "}
-              <Link href="/#faq" className={linkClass}>
+              <Link href="/faq" className={linkClass}>
                 FAQ
               </Link>
               .
@@ -315,8 +315,8 @@ export default function HowToPlayPage() {
             <h2>Une question ?</h2>
             <p>
               La{" "}
-              <Link href="/#faq" className={linkClass}>
-                FAQ de l&apos;accueil
+              <Link href="/faq" className={linkClass}>
+                FAQ
               </Link>{" "}
               explique comment copier le lien d&apos;une playlist sur chaque
               plateforme et quoi faire si elle ne se charge pas. Les{" "}

@@ -18,6 +18,9 @@ import Logo from "@/components/Logo";
 import ChangeLanguage from "@/components/button/ChangeLanguage";
 import InstallPrompt from "@/components/pwa/InstallPrompt";
 
+// Import des utilitaires
+import { HOME_FAQ_IDS } from "@/utils/faq";
+
 export default function Home() {
   const { isConnected, error, setError, name, setName, createGame, joinGame } =
     useGame();
@@ -298,19 +301,22 @@ export default function Home() {
         <p>{t("home.easy-text")}</p>
       </Section>
       <Section>
-        <h2 id="faq">{t("home.faq-title")}</h2>
+        <h2 id="faq">{t("faq.title")}</h2>
         <div className="flex flex-col overflow-hidden">
-          <Toggle question={t("home.faq-q1")} answer={t("home.faq-a1")} />
-          <Toggle question={t("home.faq-q2")} answer={t("home.faq-a2")} />
-          <Toggle question={t("home.faq-q3")} answer={t("home.faq-a3")} />
-          <Toggle question={t("home.faq-q4")} answer={t("home.faq-a4")} />
-          <Toggle question={t("home.faq-q5")} answer={t("home.faq-a5")} />
-          <Toggle question={t("home.faq-q6")} answer={t("home.faq-a6")} />
-          <Toggle question={t("home.faq-q7")} answer={t("home.faq-a7")} />
-          <Toggle question={t("home.faq-q8")} answer={t("home.faq-a8")} />
-          <Toggle question={t("home.faq-q9")} answer={t("home.faq-a9")} />
-          <Toggle question={t("home.faq-q10")} answer={t("home.faq-a10")} />
+          {HOME_FAQ_IDS.map((id) => (
+            <Toggle
+              key={id}
+              question={t(`faq.q-${id}`)}
+              answer={t(`faq.a-${id}`)}
+            />
+          ))}
         </div>
+        <Link
+          href={t("faq.href")}
+          className="self-center rounded-lg bg-(--accent) px-4 py-2 text-(--white) transition-all duration-300 hover:bg-(--accent)/60 active:scale-95"
+        >
+          {t("faq.see-all")}
+        </Link>
       </Section>
 
       <footer className="mt-4 flex w-full flex-col items-center gap-4 text-center">
@@ -320,6 +326,12 @@ export default function Home() {
           className="rounded-lg bg-(--accent) px-4 py-2 text-(--white) transition-all duration-300 hover:bg-(--accent)/60 active:scale-95"
         >
           {t("home.rules")}
+        </Link>
+        <Link
+          href={t("faq.href")}
+          className="rounded-lg bg-(--accent) px-4 py-2 text-(--white) transition-all duration-300 hover:bg-(--accent)/60 active:scale-95"
+        >
+          {t("faq.title")}
         </Link>
         <Link
           href="/mentions-et-politiques"

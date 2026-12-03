@@ -1,26 +1,6 @@
-import fr from "@/locales/fr.json";
 import JsonLd from "@/components/JsonLd";
 import { SITE_URL } from "@/utils/site";
 import HomeApp from "./HomeApp";
-
-// La FAQ des données structurées reprend celle affichée sur l'accueil (fr.json),
-// pour que les deux restent identiques. Les réponses sont converties en texte brut.
-const stripHtml = (value: string) =>
-  value
-    .replace(/<\/li>/g, " ")
-    .replace(/<[^>]+>/g, "")
-    .replace(/\s+/g, " ")
-    .trim();
-
-const faqEntries = Object.keys(fr.home)
-  .filter((key) => /^faq-q\d+$/.test(key))
-  .map((key) => {
-    const home = fr.home as Record<string, string>;
-    return {
-      question: home[key],
-      answer: stripHtml(home[key.replace("faq-q", "faq-a")]),
-    };
-  });
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -53,17 +33,6 @@ const jsonLd = {
       offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
       inLanguage: ["fr-FR", "en"],
       isPartOf: { "@id": `${SITE_URL}/#website` },
-    },
-    {
-      "@type": "FAQPage",
-      "@id": `${SITE_URL}/#faq`,
-      url: `${SITE_URL}/`,
-      inLanguage: "fr-FR",
-      mainEntity: faqEntries.map(({ question, answer }) => ({
-        "@type": "Question",
-        name: question,
-        acceptedAnswer: { "@type": "Answer", text: answer },
-      })),
     },
   ],
 };

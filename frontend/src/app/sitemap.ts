@@ -8,11 +8,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "fr-FR": `${baseUrl}/comment-jouer`,
     en: `${baseUrl}/en/how-to-play`,
   };
+  const faqLanguages = {
+    "fr-FR": `${baseUrl}/faq`,
+    en: `${baseUrl}/en/faq`,
+  };
 
   return [
     {
       url: `${baseUrl}/`,
-      lastModified: new Date("2026-11-05"),
+      lastModified: new Date("2026-12-03"),
       changeFrequency: "weekly",
       priority: 1,
     },
@@ -29,6 +33,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.8,
       alternates: { languages: howToPlayLanguages },
+    },
+    {
+      url: `${baseUrl}/faq`,
+      lastModified: new Date("2026-12-03"),
+      changeFrequency: "monthly",
+      priority: 0.7,
+      alternates: { languages: faqLanguages },
+    },
+    {
+      url: `${baseUrl}/en/faq`,
+      lastModified: new Date("2026-12-03"),
+      changeFrequency: "monthly",
+      priority: 0.7,
+      alternates: { languages: faqLanguages },
     },
     {
       url: `${baseUrl}/mentions-et-politiques`,

@@ -275,7 +275,7 @@ export default function HowToPlayEnPage() {
               Missing accents, capital letters, or Japanese titles typed in
               Latin letters: input is forgiving and autocomplete helps you out.
               All the details are in the{" "}
-              <Link href="/#faq" className={linkClass}>
+              <Link href="/en/faq" className={linkClass}>
                 FAQ
               </Link>
               .
@@ -318,8 +318,8 @@ export default function HowToPlayEnPage() {
             <h2>Any questions?</h2>
             <p>
               The{" "}
-              <Link href="/#faq" className={linkClass}>
-                FAQ on the home page
+              <Link href="/en/faq" className={linkClass}>
+                FAQ
               </Link>{" "}
               explains how to copy a playlist link on each platform and what to
               do if it does not load. The{" "}
