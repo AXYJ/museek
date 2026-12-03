@@ -53,6 +53,15 @@ export default function PlaylistFailureModal({
                     : "lobby.playlist-failure-guest",
               )}
             </p>
+            {/* Nouvel onglet : quitter la page ferait quitter le salon */}
+            <a
+              href={`${t("faq.href")}#playlist-ne-charge-pas`}
+              target="_blank"
+              rel="noopener"
+              className="self-start text-sm text-(--white) underline transition-all duration-300 hover:text-(--accent)"
+            >
+              {t("lobby.playlist-failure-help")}
+            </a>
             <button
               className="cursor-pointer rounded-full bg-(--white) px-6 py-2 text-sm text-(--background) transition-all duration-300 ease-out hover:bg-(--accent)/60 hover:text-(--white) active:scale-95 md:text-base"
               onClick={onClose}

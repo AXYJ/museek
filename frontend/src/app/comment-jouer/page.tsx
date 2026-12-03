@@ -6,6 +6,7 @@ import Section from "@/components/Section";
 import Logo from "@/components/Logo";
 import JsonLd from "@/components/JsonLd";
 import { SITE_URL } from "@/utils/site";
+import Footer from "@/components/Footer";
 
 // Page de contenu statique (rendue côté serveur, en français) : règles complètes
 // et conseils pour organiser un blindtest entre amis. Elle donne à Google une
@@ -275,7 +276,7 @@ export default function HowToPlayPage() {
               Fautes d&apos;accents, majuscules ou titres en japonais écrits en
               caractères latins : la saisie est tolérante et une autocomplétion
               vous aide. Tous les détails sont dans la{" "}
-              <Link href="/#faq" className={linkClass}>
+              <Link href="/faq" className={linkClass}>
                 FAQ
               </Link>
               .
@@ -315,8 +316,8 @@ export default function HowToPlayPage() {
             <h2>Une question ?</h2>
             <p>
               La{" "}
-              <Link href="/#faq" className={linkClass}>
-                FAQ de l&apos;accueil
+              <Link href="/faq" className={linkClass}>
+                FAQ
               </Link>{" "}
               explique comment copier le lien d&apos;une playlist sur chaque
               plateforme et quoi faire si elle ne se charge pas. Les{" "}
@@ -328,16 +329,7 @@ export default function HowToPlayPage() {
             </p>
           </Section>
 
-          <footer className="mt-4 flex w-full flex-col items-center gap-4 text-center">
-            <Link href="/" className={buttonClass}>
-              Jouer à Museek
-            </Link>
-            <p className="text-(--white)/50">
-              Museek est un projet indépendant, ni affilié, ni sponsorisé, ni
-              approuvé par Spotify, Deezer ou Apple Music.
-            </p>
-            <p className="text-(--white)/50">© 2026 Museek</p>
-          </footer>
+          <Footer locale="fr" showPlay />
         </article>
       </main>
     </Background>

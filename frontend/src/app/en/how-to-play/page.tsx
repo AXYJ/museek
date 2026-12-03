@@ -5,6 +5,7 @@ import Background from "@/components/Background";
 import Section from "@/components/Section";
 import Logo from "@/components/Logo";
 import JsonLd from "@/components/JsonLd";
+import Footer from "@/components/Footer";
 import { SITE_URL } from "@/utils/site";
 
 // Version anglaise de /comment-jouer (rendue côté serveur). Les deux pages se
@@ -275,7 +276,7 @@ export default function HowToPlayEnPage() {
               Missing accents, capital letters, or Japanese titles typed in
               Latin letters: input is forgiving and autocomplete helps you out.
               All the details are in the{" "}
-              <Link href="/#faq" className={linkClass}>
+              <Link href="/en/faq" className={linkClass}>
                 FAQ
               </Link>
               .
@@ -318,8 +319,8 @@ export default function HowToPlayEnPage() {
             <h2>Any questions?</h2>
             <p>
               The{" "}
-              <Link href="/#faq" className={linkClass}>
-                FAQ on the home page
+              <Link href="/en/faq" className={linkClass}>
+                FAQ
               </Link>{" "}
               explains how to copy a playlist link on each platform and what to
               do if it does not load. The{" "}
@@ -330,16 +331,7 @@ export default function HowToPlayEnPage() {
             </p>
           </Section>
 
-          <footer className="mt-4 flex w-full flex-col items-center gap-4 text-center">
-            <Link href="/" className={buttonClass}>
-              Play Museek
-            </Link>
-            <p className="text-(--white)/50">
-              Museek is an independent project, not affiliated with, sponsored
-              or endorsed by Spotify, Deezer or Apple Music.
-            </p>
-            <p className="text-(--white)/50">© 2026 Museek</p>
-          </footer>
+          <Footer locale="en" showPlay />
         </article>
       </main>
     </Background>
