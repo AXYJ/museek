@@ -6,6 +6,7 @@ import Section from "@/components/Section";
 import Logo from "@/components/Logo";
 import JsonLd from "@/components/JsonLd";
 import { SITE_URL } from "@/utils/site";
+import Footer from "@/components/Footer";
 
 // Page de contenu statique (rendue côté serveur, en français) : règles complètes
 // et conseils pour organiser un blindtest entre amis. Elle donne à Google une
@@ -328,16 +329,7 @@ export default function HowToPlayPage() {
             </p>
           </Section>
 
-          <footer className="mt-4 flex w-full flex-col items-center gap-4 text-center">
-            <Link href="/" className={buttonClass}>
-              Jouer à Museek
-            </Link>
-            <p className="text-(--white)/50">
-              Museek est un projet indépendant, ni affilié, ni sponsorisé, ni
-              approuvé par Spotify, Deezer ou Apple Music.
-            </p>
-            <p className="text-(--white)/50">© 2026 Museek</p>
-          </footer>
+          <Footer locale="fr" showPlay />
         </article>
       </main>
     </Background>

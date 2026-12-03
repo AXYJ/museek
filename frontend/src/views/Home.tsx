@@ -20,11 +20,12 @@ import InstallPrompt from "@/components/pwa/InstallPrompt";
 
 // Import des utilitaires
 import { HOME_FAQ_IDS } from "@/utils/faq";
+import Footer from "@/components/Footer";
 
 export default function Home() {
   const { isConnected, error, setError, name, setName, createGame, joinGame } =
     useGame();
-  const { t } = useTranslation();
+  const { t, locale } = useTranslation();
 
   const [roomInput, setRoomInput] = useState<string>("");
   const [currentSlide, setCurrentSlide] = useState<number>(0);
@@ -319,28 +320,7 @@ export default function Home() {
         </Link>
       </Section>
 
-      <footer className="mt-4 flex w-full flex-col items-center gap-4 text-center">
-        <p className="text-(--white)/50">{t("home.message")}</p>
-        <Link
-          href={t("home.rules-href")}
-          className="rounded-lg bg-(--accent) px-4 py-2 text-(--white) transition-all duration-300 hover:bg-(--accent)/60 active:scale-95"
-        >
-          {t("home.rules")}
-        </Link>
-        <Link
-          href={t("faq.href")}
-          className="rounded-lg bg-(--accent) px-4 py-2 text-(--white) transition-all duration-300 hover:bg-(--accent)/60 active:scale-95"
-        >
-          {t("faq.title")}
-        </Link>
-        <Link
-          href="/mentions-et-politiques"
-          className="rounded-lg bg-(--accent) px-4 py-2 text-(--white) transition-all duration-300 hover:bg-(--accent)/60 active:scale-95"
-        >
-          {t("home.mentions")}
-        </Link>
-        <p className="mt-2 text-(--white)/50">{t("home.copyright")}</p>
-      </footer>
+      <Footer locale={locale} />
 
       <Error error={error} setError={setError} />
     </div>

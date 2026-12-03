@@ -7,6 +7,7 @@ import Section from "@/components/Section";
 import Logo from "@/components/Logo";
 import JsonLd from "@/components/JsonLd";
 import Toggle from "@/components/toggle/Toggle";
+import Footer from "@/components/Footer";
 import { getFaqEntries, stripHtml } from "@/utils/faq";
 import { SITE_URL } from "@/utils/site";
 
@@ -19,7 +20,6 @@ const PAGES = {
     path: "/faq",
     otherPath: "/en/faq",
     otherLang: "en",
-    rulesPath: "/comment-jouer",
     inLanguage: "fr-FR",
     texts: fr,
   },
@@ -27,7 +27,6 @@ const PAGES = {
     path: "/en/faq",
     otherPath: "/faq",
     otherLang: "fr",
-    rulesPath: "/en/how-to-play",
     inLanguage: "en",
     texts: en,
   },
@@ -35,13 +34,10 @@ const PAGES = {
 
 const linkClass =
   "text-(--white) underline transition-all duration-300 hover:text-(--accent)";
-const buttonClass =
-  "rounded-lg bg-(--accent) px-4 py-2 text-(--white) transition-all duration-300 hover:bg-(--accent)/60 active:scale-95";
 
 export default function FaqPage({ locale }: { locale: "fr" | "en" }) {
   const page = PAGES[locale];
   const faq = page.texts.faq;
-  const home = page.texts.home;
   const entries = getFaqEntries(locale);
   const url = `${SITE_URL}${page.path}`;
 
@@ -121,16 +117,7 @@ export default function FaqPage({ locale }: { locale: "fr" | "en" }) {
             </div>
           </Section>
 
-          <footer className="mt-4 flex w-full flex-col items-center gap-4 text-center">
-            <Link href="/" className={buttonClass}>
-              {faq.play}
-            </Link>
-            <Link href={page.rulesPath} className={linkClass}>
-              {faq["rules-link"]}
-            </Link>
-            <p className="text-(--white)/50">{home.message}</p>
-            <p className="text-(--white)/50">{home.copyright}</p>
-          </footer>
+          <Footer locale={locale} showPlay />
         </article>
       </main>
     </Background>

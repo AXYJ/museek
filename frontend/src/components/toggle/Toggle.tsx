@@ -46,7 +46,7 @@ export default function Toggle({
         }`}
       >
         <div className="overflow-hidden">
-          <div className="mb-2 pt-4 text-sm">
+          <div className="mb-2 pt-4 ">
             {/* HTML issu des traductions uniquement, jamais d'une saisie utilisateur. */}
             <div
               className="flex flex-col gap-2"
