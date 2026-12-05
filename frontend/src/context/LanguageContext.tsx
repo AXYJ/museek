@@ -19,16 +19,14 @@ interface LanguageContextType {
   t: (key: string, replace?: Record<string, string>) => string;
 }
 
-// Robots d'indexation (Googlebot, Bingbot…) : leur navigateur est en anglais,
-// mais les métadonnées et le <html lang> sont en français. Sans ce garde-fou,
-// Google indexe une page au texte anglais déclarée française.
-const BOT_PATTERN = /bot|crawler|spider|crawling|slurp|lighthouse/i;
-
+// Langue choisie avec le bouton FR/EN, sinon français. Pas de détection
+// automatique (navigator.language) : le moteur de rendu de Google a un
+// navigateur en anglais et indexait l'accueil en anglais alors que ses
+// métadonnées sont en français. Google déconseille de changer la langue
+// d'une même URL selon le visiteur.
 function getLocale(): Locale {
   const saved = readLocal("game_lang");
-  if (saved === "fr" || saved === "en") return saved;
-  if (BOT_PATTERN.test(navigator.userAgent)) return "fr";
-  return navigator.language.startsWith("en") ? "en" : "fr";
+  return saved === "en" ? "en" : "fr";
 }
 
 const LanguageContext = createContext<LanguageContextType | undefined>(
@@ -36,7 +34,7 @@ const LanguageContext = createContext<LanguageContextType | undefined>(
 );
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  // Langue sauvegardée, sinon langue du navigateur ("fr" côté serveur)
+  // Langue sauvegardée, sinon français (aussi côté serveur)
   const locale = useSyncExternalStore<Locale>(
     subscribeLocal,
     getLocale,
