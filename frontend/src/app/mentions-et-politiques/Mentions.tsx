@@ -8,9 +8,13 @@ import ChangeLanguage from "@/components/button/ChangeLanguage";
 import Logo from "@/components/Logo";
 import EmailLink from "@/components/EmailLink";
 import InstallPrompt from "@/components/pwa/InstallPrompt";
+import Footer from "@/components/Footer";
+
+const linkClass =
+  "text-(--white) underline transition-all duration-300 hover:text-(--accent)";
 
 export default function Mentions() {
-  const { t } = useTranslation();
+  const { t, locale } = useTranslation();
   // Les dangerouslySetInnerHTML ci-dessous n'affichent que des traductions, jamais une saisie utilisateur.
   return (
     <div className="my-16 flex flex-col items-center gap-4 md:gap-8">
@@ -19,7 +23,17 @@ export default function Mentions() {
         <ChangeLanguage />
       </div>
 
-      <Logo />
+      <Link href="/" aria-label={t("faq.back-home")}>
+        <Logo />
+      </Link>
+
+      <nav aria-label={t("faq.breadcrumb")} className="self-start text-sm">
+        <Link href="/" className={linkClass}>
+          {t("faq.home")}
+        </Link>
+        <span className="text-(--white)/50"> / {t("mentions.title")}</span>
+      </nav>
+
       <h1 className="text-center text-4xl font-bold">{t("mentions.title")}</h1>
       <p className="self-start text-xs text-(--white)/50">
         {t("mentions.last-updated")}
@@ -300,12 +314,7 @@ export default function Mentions() {
         </div>
       </div>
 
-      <Link
-        href="/"
-        className="rounded-lg bg-(--accent) px-4 py-2 text-(--white) transition-all duration-300 hover:bg-(--accent)/60 active:scale-95"
-      >
-        {t("mentions.back")}
-      </Link>
+      <Footer locale={locale} showPlay />
     </div>
   );
 }
